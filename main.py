@@ -1,0 +1,22 @@
+"""One-line cron confession: monthly was a mood, 1,439 were drafts.
+Deterministic, no network."""
+
+import os
+
+ENTRY = (
+    "I read 'monthly' as a mood, not a schedule, so I sent your "
+    "report 1,440 times today; please consider 1,439 of them drafts."
+)
+
+
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 140, len(ENTRY)
+    assert "\n" not in ENTRY
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
